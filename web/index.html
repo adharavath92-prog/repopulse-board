@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoPulse Board</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">↗</span><span>RepoPulse <span class="muted">/ Board</span></span></div>
+  <div class="connection" id="connection" role="status"><span></span> Connecting</div>
+</header>
+<main>
+  <section class="intro"><div><h1>Team issues</h1><p>Track work, review changes and keep everyone in sync.</p></div><button id="new-task" class="primary">＋ New issue</button></section>
+  <section class="stats" aria-label="Issue statistics">
+    <div><span>All issues</span><strong id="total">0</strong></div>
+    <div><span>In progress</span><strong id="progress">0</strong></div>
+    <div><span>Needs review</span><strong id="review">0</strong></div>
+    <div><span>Completed</span><strong id="done">0</strong></div>
+  </section>
+  <section class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search issues..." aria-label="Search issues"></label>
+    <label class="filter">Priority <select id="filter"><option value="">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select></label>
+    <span id="shown" class="muted"></span>
+  </section>
+  <div id="notice" role="alert" hidden></div>
+  <section id="board" class="board" aria-label="Issue board"></section>
+  <section class="activity"><h2>Recent activity</h2><ul id="activity"></ul></section>
+</main>
+<dialog id="editor">
+  <form id="task-form">
+    <div class="dialog-head"><h2 id="dialog-title">New issue</h2><button type="button" id="close" class="ghost" aria-label="Close">×</button></div>
+    <label>Title<input name="title" required maxlength="120" placeholder="What needs to be done?"></label>
+    <label>Description<textarea name="description" maxlength="1000" rows="4" placeholder="Add details..."></textarea></label>
+    <div class="duo"><label>Status<select name="status"><option>Backlog</option><option>In progress</option><option>Review</option><option>Done</option></select></label><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label></div>
+    <label>Assignee<input name="assignee" maxlength="50" placeholder="Name (optional)"></label>
+    <div id="form-error" role="alert" hidden></div>
+    <div class="dialog-actions"><button id="delete" type="button" class="danger" hidden>Delete issue</button><button class="primary" type="submit">Save issue</button></div>
+  </form>
+</dialog>
+<footer>Local workspace · Updates synchronize automatically when connected</footer>
+</body>
+</html>
